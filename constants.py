@@ -9,4 +9,11 @@ ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS
 #Size of the player's ship
 PLAYER_RADIUS = 20
 
+'''
+Defines the speed to rotate
+This variable um's is grades/seconds
+'''
 PLAYER_TURN_SPEED = 300
+
+#Defines the speed to move back and forth
+PLAYER_SPEED = 200

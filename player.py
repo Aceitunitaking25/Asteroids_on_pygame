@@ -1,4 +1,4 @@
-from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED
+from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED
 from circleshape import CircleShape
 import pygame
 
@@ -26,7 +26,17 @@ class Player(CircleShape):
     def rotate(self, dt):
         self.rotation += PLAYER_TURN_SPEED * dt
         return self.rotation
-    
+
+    def move(self, dt):
+        #unit vector pointing from (0,0) to (0,1)
+        unit_vector = pygame.Vector2(0,1)
+        #rotating unit_vector to players rotation, so it is pointing the same direction
+        rotated_vector = unit_vector.rotate(self.rotation)
+        #vector is the length the player should move in that frame
+        rotate_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
+        #Adding the vector to player's pos to move them
+        self.position += rotate_with_speed_vector
+
     #Overwriting the parent's method update
     def update(self, dt):
         #This method returns boolean values
@@ -37,3 +47,9 @@ class Player(CircleShape):
 
         if keys[pygame.K_d]:
             self.rotate(dt)
+
+        if keys[pygame.K_w]:
+            self.move(dt)
+        
+        if keys[pygame.K_s]:
+            self.move(-dt)
