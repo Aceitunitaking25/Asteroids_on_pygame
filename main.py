@@ -13,9 +13,17 @@ def main():
 
     #Creating an object of the class Clock
     clock = pygame.time.Clock()
-    #delta time
-    # amount of time that has passed since the last frame was drawn
     dt = 0
+
+    '''
+    If you define the player inside the loop, it will create a new
+    player object each time, making it impossible to make anything
+    with it
+    '''
+    #Instantiating Player object  in the middle of the screen
+    x = SCREEN_WIDTH/2
+    y = SCREEN_HEIGHT/2
+    player = Player(x,y)
 
     #Creating game loop
     while True:
@@ -25,17 +33,18 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill('black')
-        
-        #Instantiating Player object  in the middle of the screen
-        x = SCREEN_WIDTH/2
-        y = SCREEN_HEIGHT/2
-        player = Player(x,y)
+        '''
+        delta time
+        Amount of time that has passed since the last frame was drawn
+        It helps to regulate the frame rate by making it consistent
+        If is not used, the game will run at an uncontrolled speed
+        '''
+        dt = clock.tick(60) / 1000
+        player.update(dt)
         player_coordinates = player.triangle()
         player.draw(screen,player_coordinates)
 
         pygame.display.flip()
-        dt = clock.tick(60) / 1000
-
 
 if __name__ == "__main__":
     main()
