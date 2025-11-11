@@ -1,6 +1,7 @@
 import pygame
+import sys
 from constants import SCREEN_WIDTH,SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
 from asteroids import Asteroid
 from asteroidfield import AsteroidField
@@ -65,8 +66,17 @@ def main():
         If is not used, the game will run at an uncontrolled speed
         '''
         dt = clock.tick(60) / 1000
+
         #This makes the updatable group to update
         updatable.update(dt)
+
+        #Iterating on the asteroids group 
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                log_event("player_hit")
+                print('Game over!')
+                sys.exit()
+
         #Loops over all 'drawables' and .draw() them individually
         for sprite in drawable:
             sprite.draw(screen)
