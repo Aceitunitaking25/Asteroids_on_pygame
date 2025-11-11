@@ -1,4 +1,4 @@
-from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED
+from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED, LINE_WIDTH
 from circleshape import CircleShape
 import pygame
 
@@ -10,6 +10,7 @@ class Player(CircleShape):
     
     #The hitbox will be a circle, but the apparence will be a triangle
     def triangle(self):
+        #head ot the player
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
         a = self.position + forward * self.radius
@@ -18,10 +19,11 @@ class Player(CircleShape):
         return [a, b, c]
     
     #Overwriting the parent's method draw()
-    def draw(self, screen, list_of_points):
+    def draw(self, screen):
         #screen refers to a screen object to draw on
         #polygon(surface, color, points, width)
-        pygame.draw.polygon(screen, 'white', list_of_points, 2)
+        list_of_points = self.triangle()
+        pygame.draw.polygon(screen, 'white', list_of_points, LINE_WIDTH)
 
     def rotate(self, dt):
         self.rotation += PLAYER_TURN_SPEED * dt
@@ -29,12 +31,16 @@ class Player(CircleShape):
 
     def move(self, dt):
         #unit vector pointing from (0,0) to (0,1)
+        #Initial direction
         unit_vector = pygame.Vector2(0,1)
         #rotating unit_vector to players rotation, so it is pointing the same direction
+        #Alings the vector head to player's head
         rotated_vector = unit_vector.rotate(self.rotation)
         #vector is the length the player should move in that frame
+        #Distance for the player to move (measured in pixels)
         rotate_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         #Adding the vector to player's pos to move them
+        #Updating the position of the player
         self.position += rotate_with_speed_vector
 
     #Overwriting the parent's method update
