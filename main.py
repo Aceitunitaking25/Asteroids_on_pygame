@@ -42,7 +42,7 @@ def main():
     AsteroidField.containers = (updatable,)
     Shot.containers = (shots,drawable, updatable)
 
-    asteroidfield = AsteroidField()
+    asteroidfield = AsteroidField()  # noqa: F841
 
 
     '''
@@ -80,6 +80,15 @@ def main():
                 log_event("player_hit")
                 print('Game over!')
                 sys.exit()
+
+
+        #Loop to check if any asteroid had collide with a shot
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.kill()
 
         #Loops over all 'drawables' and .draw() them individually
         for sprite in drawable:
