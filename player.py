@@ -1,5 +1,6 @@
-from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED, LINE_WIDTH
+from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED, LINE_WIDTH, PLAYER_SHOOT_SPEED
 from circleshape import CircleShape
+from shot import Shot
 import pygame
 
 class Player(CircleShape):
@@ -43,6 +44,14 @@ class Player(CircleShape):
         #Updating the position of the player
         self.position += rotate_with_speed_vector
 
+    def shoot(self):
+        shot = Shot(self.position)
+        velocity = pygame.Vector2(0,1) 
+        rotated_vector = velocity.rotate(self.rotation)
+        rotate_with_speed_vector = rotated_vector * PLAYER_SHOOT_SPEED
+        shot.velocity = rotate_with_speed_vector
+        return shot
+
     #Overwriting the parent's method update
     def update(self, dt):
         #This method returns boolean values
@@ -59,3 +68,6 @@ class Player(CircleShape):
         
         if keys[pygame.K_s]:
             self.move(-dt)
+
+        if keys[pygame.K_SPACE]:
+            self.shoot()

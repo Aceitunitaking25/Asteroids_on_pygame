@@ -8,6 +8,9 @@ ASTEROID_MAX_RADIUS = ASTEROID_MIN_RADIUS * ASTEROID_KINDS
 #Width of the line of the asteroids
 LINE_WIDTH = 1
 
+#Shots config
+SHOT_RADIUS = 5
+PLAYER_SHOOT_SPEED = 500
 
 #Size of the player's ship
 PLAYER_RADIUS = 20

@@ -5,6 +5,7 @@ from logger import log_state, log_event
 from player import Player
 from asteroids import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     pygame.init()
@@ -31,6 +32,7 @@ def main():
     #Objects that can be drawn
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     #Adding Player class to the groups so a player sprite is
     #automatically added when is created
@@ -38,6 +40,8 @@ def main():
     Asteroid.containers = (asteroids, updatable, drawable)
     #asteroidfield is not drawable, and it is not an asteroid itself
     AsteroidField.containers = (updatable,)
+    Shot.containers = (shots,drawable, updatable)
+
     asteroidfield = AsteroidField()
 
 
