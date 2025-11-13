@@ -71,9 +71,6 @@ def main():
         '''
         dt = clock.tick(60) / 1000
 
-        #This makes the updatable group to update
-        updatable.update(dt)
-
         #Iterating on the asteroids group 
         for asteroid in asteroids:
             if player.collides_with(asteroid):
@@ -88,11 +85,15 @@ def main():
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()
 
         #Loops over all 'drawables' and .draw() them individually
         for sprite in drawable:
             sprite.draw(screen)
+
+        #This makes the updatable group to update
+        updatable.update(dt)
+
 
         pygame.display.flip()
 
